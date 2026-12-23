@@ -14,7 +14,8 @@ export function DelenOptions({ config, onChange, issues }: OptionsProps<DelenCon
         allowed={DELEN_DIVISORS}
         values={config.divisors}
         onChange={(divisors) => onChange({ ...config, divisors })}
-        error={fieldError(issues, 'divisors', 'delen')}
+        selectAll={DELEN_DIVISORS}
+        hint={fieldError(issues, 'divisors', 'delen')}
       />
       <PerBlockField
         value={config.layout.perBlock}

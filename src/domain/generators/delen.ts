@@ -44,7 +44,7 @@ export const delenGenerator: ExerciseGenerator<DelenConfig> = {
       return {
         config: {
           type: 'delen',
-          divisors: reader.numberSet('div', defaultDelen.divisors, DELEN_DIVISORS),
+          divisors: reader.selection('div', defaultDelen.divisors, DELEN_DIVISORS),
           layout: readVariation(reader, defaultDelen.layout),
         },
         repaired: reader.didRepair,

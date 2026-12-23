@@ -41,7 +41,7 @@ export const tafelsGenerator: ExerciseGenerator<TafelsConfig> = {
       return {
         config: {
           type: 'tafels',
-          tables: reader.numberSet('tab', defaultTafels.tables, TAFELS_NUMBERS),
+          tables: reader.selection('tab', defaultTafels.tables, TAFELS_NUMBERS),
           layout: readVariation(reader, defaultTafels.layout),
         },
         repaired: reader.didRepair,

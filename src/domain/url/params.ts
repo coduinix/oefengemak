@@ -65,6 +65,18 @@ export class ParamReader {
     return parsed
   }
 
+  /**
+   * A number set the teacher ticks. Without a seed there is no worksheet to restore, so a missing
+   * set means the form starts empty rather than at the worksheet default.
+   */
+  selection(
+    key: string,
+    fallback: readonly number[],
+    allowed: readonly number[],
+  ): readonly number[] {
+    return this.numberSet(key, this.raw('s') === null ? [] : fallback, allowed)
+  }
+
   text(key: string, maxLength: number): string {
     const raw = this.raw(key)
     if (raw === null) return ''

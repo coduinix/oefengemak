@@ -77,6 +77,55 @@ describe.each(EXERCISE_TYPES)('%s page', (type) => {
   })
 })
 
+describe.each([
+  { type: 'tafels', param: 'tab', label: (n: number) => `Tafel ${n}`, all: 10 },
+  { type: 'delen', param: 'div', label: String, all: 10 },
+  { type: 'splitsen', param: 'n', label: String, all: 20 },
+])('$type number selection', ({ type, param, label, all }) => {
+  let location: ReturnType<typeof useLocation> | undefined
+  function App() {
+    location = useLocation()
+    return useRoutes(routes)
+  }
+  const openFreshPage = () =>
+    render(
+      <MemoryRouter initialEntries={[`/sommen/${type}`]}>
+        <App />
+      </MemoryRouter>,
+    )
+  const ticked = () =>
+    screen
+      .queryAllByRole('checkbox', { checked: true })
+      .map((box) => (box as HTMLButtonElement).labels?.[0]?.textContent)
+  const generate = () => screen.getByRole('button', { name: /Maak oefenblad/ })
+
+  it('starts empty, with a neutral hint', () => {
+    openFreshPage()
+    expect(ticked()).toEqual([])
+    expect(generate().hasAttribute('disabled')).toBe(true)
+    const hint = screen.getByText(/Kies minstens één/)
+    expect(hint.classList.contains('text-danger')).toBe(false)
+  })
+
+  it('selects and clears all without navigating', () => {
+    openFreshPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Alles' }))
+    expect(ticked()).toEqual(Array.from({ length: all }, (_, i) => label(i + 1)))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Niets' }))
+    expect(ticked()).toEqual([])
+    expect(location?.search).toBe('')
+  })
+
+  it('makes a worksheet for a single number', () => {
+    openFreshPage()
+    fireEvent.click(screen.getByRole('checkbox', { name: label(7) }))
+    expect(screen.queryByText(/Kies minstens één/)).toBeNull()
+    fireEvent.click(generate())
+    expect(new URLSearchParams(location?.search).get(param)).toBe('7')
+  })
+})
+
 describe('robustness', () => {
   it('loads defaults from a garbage url without crashing', () => {
     renderAt('/sommen/plus?s=abc&pb=-1&res=NaN&tab=99,-3&carry=maybe')

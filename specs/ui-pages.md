@@ -62,6 +62,8 @@ Validation runs on every render via `getGenerator(config.type).validate(config)`
 | any other issue                   | as `text-danger` lines between the options and the button row, via `formLevelIssues(issues, inlineFieldsFor(type))` |
 | any issue at all                  | the submit button is `disabled` and submit is a no-op                                                               |
 
+Every set of checkboxes is a `NumberSetField`, which always has `Alles` and `Niets` buttons above it; neither generates. `Alles` selects the practice set: tables 1–10 (not 0), divisors 1–10, splitsen numbers 1–20. These forms start with nothing ticked, so their empty selection is the one exception to the red inline error: a neutral `text-ink-muted` hint.
+
 `registry.tsx` declares, per type, which fields its options component renders inline. Every other issue falls through to the form-level list. Why: an issue that no component claims must still be visible, so the fallback is structural rather than a per-component obligation.
 
 `OptionsPanel` holds the codebase's one unavoidable cast: the registry is typed per member of the `ExerciseConfig` union, but the panel receives the union. TypeScript cannot soundly narrow a union config to one component's props, so the looked-up component is cast once, at that single boundary. Do not spread the cast into the options components.

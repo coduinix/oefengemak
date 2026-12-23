@@ -17,10 +17,10 @@ interface DelenConfig {
 
 | Field      | Meaning                    | Default                     | Bounds         |
 | ---------- | -------------------------- | --------------------------- | -------------- |
-| `divisors` | selected divisors          | 1…10                        | subset of 1…10 |
+| `divisors` | selected divisors          | 1…10 (fresh form: none)     | subset of 1…10 |
 | `layout`   | see [README.md](README.md) | `pb 5, res 4, lhs 4, rhs 0` | —              |
 
-The divisors are a config field even though the legacy site hardcoded 1…10; 1…10 is still the default.
+The divisors are a config field even though the legacy site hardcoded 1…10; 1…10 is still the default for a worksheet link without `div`.
 
 ## Candidate exercises
 
@@ -43,9 +43,9 @@ generated** — there are no remainders and nothing is ever divided by zero.
 
 Shared `v`/`s`/`t` and the variation params `pb`/`res`/`lhs`/`rhs`: see [../url-state.md](../url-state.md).
 
-| Param | Meaning                                                                    | Default |
-| ----- | -------------------------------------------------------------------------- | ------- |
-| `div` | divisor set, range-collapsed (`div=1-10`); values outside 1…10 are dropped | `1-10`  |
+| Param | Meaning                                                                    | Default                    |
+| ----- | -------------------------------------------------------------------------- | -------------------------- |
+| `div` | divisor set, range-collapsed (`div=1-10`); values outside 1…10 are dropped | `1-10` with `s`, else none |
 
 ## Edge cases
 
@@ -53,4 +53,5 @@ Shared `v`/`s`/`t` and the variation params `pb`/`res`/`lhs`/`rhs`: see [../url-
 | -------------------- | ------------------------------------------------ |
 | no divisors selected | `EMPTY_SELECTION`; the section renders no blocks |
 | all block counts 0   | `NO_EXERCISES`                                   |
+| no `s` and no `div`  | the form starts with no divisor selected         |
 | `divisors = [1]`     | 10 candidates `n : 1 = n`                        |

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
 import { EXERCISE_TYPES, type ExerciseType } from '@/domain/core'
-import { MAX_URL_LENGTH } from '@/domain/config'
+import { MAX_URL_LENGTH, range } from '@/domain/config'
 import { generateWorksheet } from '@/domain/worksheet'
 import { arbConfig, arbSeed } from '@/domain/__tests__/arbitraries'
 import { formatNumberList, parseNumberList } from './params'
@@ -92,6 +92,34 @@ describe('worksheet URL', () => {
     }
     const url = buildWorksheetUrl(config, 1, 'x'.repeat(200))
     expect(url.length).toBeLessThan(MAX_URL_LENGTH)
+  })
+})
+
+describe.each([
+  { type: 'tafels', key: 'tab', fallback: range(1, 10) },
+  { type: 'delen', key: 'div', fallback: range(1, 10) },
+  { type: 'splitsen', key: 'n', fallback: range(5, 10) },
+] as const)('$type number selection', ({ type, key, fallback }) => {
+  const selectionFor = (search: string) => {
+    const { config } = decodeWorksheet(type, new URLSearchParams(search))
+    if (config.type === 'tafels') return config.tables
+    if (config.type === 'delen') return config.divisors
+    if (config.type === 'splitsen') return config.numbers
+    return null
+  }
+
+  it('starts empty when there is neither a seed nor a selection', () => {
+    expect(selectionFor('')).toEqual([])
+    expect(selectionFor('utm_source=nieuwsbrief')).toEqual([])
+  })
+
+  it('reads a worksheet link without a selection as the old default', () => {
+    expect(selectionFor('s=1')).toEqual(fallback)
+  })
+
+  it('restores the selection from the link', () => {
+    expect(selectionFor(`${key}=7`)).toEqual([7])
+    expect(selectionFor(`s=1&${key}=7`)).toEqual([7])
   })
 })
 

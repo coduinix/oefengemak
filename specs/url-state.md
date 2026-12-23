@@ -43,6 +43,7 @@ Number sets use readable range-collapsed lists: `tab=1-10,12`. A bitmask was rej
 
 - `decode` is **total**: arbitrary garbage yields defaults plus one non-blocking toast, never a throw.
 - Unknown params are ignored.
+- Number selections (`tab`, `div`, `n`) have a seed-dependent fallback (`ParamReader.selection`): when missing they mean the type's default if `s` is present and nothing otherwise, so a fresh form starts empty while worksheet links keep their meaning.
 - `buildWorksheetUrl` asserts the result is < 2000 chars, dropping the title first.
 
 ## Examples

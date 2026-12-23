@@ -14,7 +14,8 @@ export function SplitsenOptions({ config, onChange, issues }: OptionsProps<Split
         allowed={SPLITSEN_NUMBERS}
         values={config.numbers}
         onChange={(numbers) => onChange({ ...config, numbers })}
-        error={fieldError(issues, 'numbers', 'splitsen')}
+        selectAll={SPLITSEN_NUMBERS}
+        hint={fieldError(issues, 'numbers', 'splitsen')}
       />
       <NumberField
         label={nl.form.count}

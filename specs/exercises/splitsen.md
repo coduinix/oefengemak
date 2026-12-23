@@ -18,11 +18,11 @@ interface SplitsenConfig {
 }
 ```
 
-| Field      | Meaning                      | Default | Bounds                               |
-| ---------- | ---------------------------- | ------- | ------------------------------------ |
-| `numbers`  | numbers to split             | 5…10    | subset of 1…20                       |
-| `count`    | total exercises on the sheet | 20      | 0…`MAX_BLOCKS × MAX_PER_BLOCK` (800) |
-| `perBlock` | exercises per block          | 5       | 1…20                                 |
+| Field      | Meaning                      | Default                 | Bounds                               |
+| ---------- | ---------------------------- | ----------------------- | ------------------------------------ |
+| `numbers`  | numbers to split             | 5…10 (fresh form: none) | subset of 1…20                       |
+| `count`    | total exercises on the sheet | 20                      | 0…`MAX_BLOCKS × MAX_PER_BLOCK` (800) |
+| `perBlock` | exercises per block          | 5                       | 1…20                                 |
 
 ## Candidate exercises
 
@@ -48,17 +48,18 @@ Note: `count` sets the exercise total only through that ceiling — the sheet ac
 
 Shared `v`/`s`/`t`: see [../url-state.md](../url-state.md).
 
-| Param   | Meaning                                                                 | Default |
-| ------- | ----------------------------------------------------------------------- | ------- |
-| `n`     | number set, range-collapsed (`n=5-10`); values outside 1…20 are dropped | `5-10`  |
-| `count` | total exercises                                                         | `20`    |
-| `pb`    | exercises per block                                                     | `5`     |
+| Param   | Meaning                                                                 | Default                    |
+| ------- | ----------------------------------------------------------------------- | -------------------------- |
+| `n`     | number set, range-collapsed (`n=5-10`); values outside 1…20 are dropped | `5-10` with `s`, else none |
+| `count` | total exercises                                                         | `20`                       |
+| `pb`    | exercises per block                                                     | `5`                        |
 
 ## Edge cases
 
 | Case                                | Behaviour                                                                      |
 | ----------------------------------- | ------------------------------------------------------------------------------ |
 | no numbers selected                 | `EMPTY_SELECTION`; the section renders no blocks                               |
+| no `s` and no `n`                   | the form starts with no number selected                                        |
 | `count = 0`                         | `NO_EXERCISES`                                                                 |
 | `blocks × perBlock > MAX_EXERCISES` | `TOO_MANY_EXERCISES` — the cap applies to the rounded-up total, not to `count` |
 | splitting 1                         | the single candidate `0 + 1`; repeats fill the block                           |

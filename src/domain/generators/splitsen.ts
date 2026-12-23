@@ -55,7 +55,7 @@ export const splitsenGenerator: ExerciseGenerator<SplitsenConfig> = {
       return {
         config: {
           type: 'splitsen',
-          numbers: reader.numberSet('n', defaultSplitsen.numbers, SPLITSEN_NUMBERS),
+          numbers: reader.selection('n', defaultSplitsen.numbers, SPLITSEN_NUMBERS),
           count: reader.int('count', defaultSplitsen.count, 0, MAX_BLOCKS * MAX_PER_BLOCK),
           perBlock: reader.int('pb', defaultSplitsen.perBlock, 1, MAX_PER_BLOCK),
         },

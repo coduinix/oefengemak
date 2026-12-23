@@ -17,7 +17,7 @@ interface TafelsConfig {
 
 | Field    | Meaning                    | Default                     | Bounds         |
 | -------- | -------------------------- | --------------------------- | -------------- |
-| `tables` | selected tables            | 1…10                        | subset of 0…10 |
+| `tables` | selected tables            | 1…10 (fresh form: none)     | subset of 0…10 |
 | `layout` | see [README.md](README.md) | `pb 5, res 4, lhs 4, rhs 0` | —              |
 
 ## Candidate exercises
@@ -41,14 +41,15 @@ and is always the left operand, the table is always the right operand — `i × 
 
 Shared `v`/`s`/`t` and the variation params `pb`/`res`/`lhs`/`rhs`: see [../url-state.md](../url-state.md).
 
-| Param | Meaning                                                                  | Default |
-| ----- | ------------------------------------------------------------------------ | ------- |
-| `tab` | table set, range-collapsed (`tab=1-10`); values outside 0…10 are dropped | `1-10`  |
+| Param | Meaning                                                                  | Default                    |
+| ----- | ------------------------------------------------------------------------ | -------------------------- |
+| `tab` | table set, range-collapsed (`tab=1-10`); values outside 0…10 are dropped | `1-10` with `s`, else none |
 
 ## Edge cases
 
-| Case               | Behaviour                                                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------------------- |
-| no tables selected | `EMPTY_SELECTION`; the section renders no blocks                                                         |
-| `tables = [0]`     | valid — 10 candidates, all with result 0; the `lhs`-blank block then asks for a value that is not unique |
-| all block counts 0 | `NO_EXERCISES`                                                                                           |
+| Case                | Behaviour                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| no tables selected  | `EMPTY_SELECTION`; the section renders no blocks                                                         |
+| no `s` and no `tab` | the form starts with no table selected; a link with `s` but no `tab` reads as 1…10                       |
+| `tables = [0]`      | valid — 10 candidates, all with result 0; the `lhs`-blank block then asks for a value that is not unique |
+| all block counts 0  | `NO_EXERCISES`                                                                                           |

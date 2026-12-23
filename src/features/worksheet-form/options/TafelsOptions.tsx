@@ -1,4 +1,4 @@
-import { TAFELS_NUMBERS, type TafelsConfig } from '@/domain/config'
+import { TAFELS_NUMBERS, defaultTafels, type TafelsConfig } from '@/domain/config'
 import { nl } from '@/i18n/nl'
 import { BlockCountField } from '../fields/BlockCountField'
 import { NumberSetField } from '../fields/NumberSetField'
@@ -15,7 +15,8 @@ export function TafelsOptions({ config, onChange, issues }: OptionsProps<TafelsC
         values={config.tables}
         optionLabel={nl.tafelLabel}
         onChange={(tables) => onChange({ ...config, tables })}
-        error={fieldError(issues, 'tables', 'tafels')}
+        selectAll={defaultTafels.tables}
+        hint={fieldError(issues, 'tables', 'tafels')}
       />
       <PerBlockField
         value={config.layout.perBlock}

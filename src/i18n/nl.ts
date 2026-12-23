@@ -54,6 +54,8 @@ export const nl = {
     range: 'Bereik',
     numbers: 'Getallen',
     tables: 'Tafels',
+    selectAll: 'Alles',
+    selectNone: 'Niets',
     divisors: 'Delers',
     denominator: 'Noemer',
   },
